@@ -8,7 +8,7 @@ pipeline {
         stage("Build") {
             steps {
                 echo ("Start Build")
-                sleep(10)
+                sh("./mvnw clean compile test-compile")
                 echo ("Build Done")
             }
         }
