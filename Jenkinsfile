@@ -7,17 +7,23 @@ pipeline {
     stages {
         stage("Build") {
             steps {
-                echo ("Hello Build")
+                echo ("Start Build")
+                sleep(10)
+                echo ("Build Done")
             }
         }
         stage("Test") {
             steps {
-                echo ("Hello Test")
+                echo ("Start Test")
+                sleep(10)
+                echo ("Test Done")
             }
         }
         stage("Deploy") {
             steps {
-                echo ("Hello Deploy")
+                echo ("Start Deploy")
+                sleep(10)
+                echo ("Deploy Done")
             }
         }
     }
