@@ -24,7 +24,7 @@ pipeline {
                         "firstName":"frans",
                         "lastName":"sisco"
                     ]
-                    writeJson(file:"myDataFile.json", json: myData)
+                    writeJSON(file:"myDataFile.json", json: myData)
                 }
                 echo ("Start Test")
                 sleep(10)
