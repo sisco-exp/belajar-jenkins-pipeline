@@ -27,7 +27,24 @@ pipeline {
     }
 
     stages {
-        stage("Prepare") {
+        stage("Preparation") {
+            agent {
+                node {
+                    label "linux && java11"
+                }
+            }
+
+            stages {
+                stage("Prepare Java") {
+                    echo("Prepare Java")
+                }
+                stage("Prepare Maven") {
+                    echo("Prepare Maven")
+                }
+            }
+        }
+
+        stage("Parameter") {
             environment {
                 APP = credentials("sisco_password")
             }
