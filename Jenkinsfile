@@ -108,7 +108,23 @@ pipeline {
                 }
             }
             steps {
-            echo ("Deploy to ${TARGET_ENV}")
+                echo ("Release it")
+            }
+        }
+
+        stage("Release") {
+            when {
+                expression {
+                return params.DEPLOY}
+            }
+
+            agent {
+                node {
+                    label "linux && java11"
+                }
+            }
+            steps {
+                echo ("Deploy to ${TARGET_ENV}")
                 echo ("Start Deploy")
                 sleep(10)
                 echo ("Deploy Done")
