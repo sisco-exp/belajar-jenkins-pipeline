@@ -1,4 +1,8 @@
 pipeline {
+    environment {
+        AUTHOR = "Sisco"
+        EMAIL = "sisco@mail.com"
+    }
     agent none
     stages {
         stage("Prepare") {
@@ -8,6 +12,8 @@ pipeline {
                 }
             }
             steps {
+                echo ("Author: ${AUTHOR}")
+                echo ("Email: ${EMAIL}")
                 echo ("Start Job: ${env.JOB_NAME}")
                 echo ("Start Build: ${env.BUILD_NUMBER}")
                 echo ("Branch Name: ${env.BRANCH_NAME}")
