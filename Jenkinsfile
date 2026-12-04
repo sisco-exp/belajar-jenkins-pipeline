@@ -5,6 +5,14 @@ pipeline {
         EMAIL = "sisco@mail.com"
     }
 
+    parameters {
+        string(name: "NAME", defaultValue: "Guest", description: "What is your name")
+        text(name: "DESCRIPTION", defaultValue: "Guest", description: "Tell me about yourself")
+        booleanParam(name: "DEPLOY", defaultValue: false, description: "Need to deploy?")
+        choice(name: "SOCIAL_MEDIA", choices: ['Instagram', 'Facebook', 'Twitter'], description: "Which social media?")
+        password(name: "SECRET", defaultValue: "", description: "Encrypt Key")
+    }
+
     options {
         disableConcurrentBuilds()
         timeout(time: 10, unit: 'MINUTES')
@@ -23,6 +31,11 @@ pipeline {
                 }
             }
             steps {
+                echo ("Hello ${params.NAME}")
+                echo ("Description: ${params.DESCRIPTION}")
+                echo ("Deploy: ${params.DEPLOY}")
+                echo ("Social Media: ${params.SOCIAL_MEDIA}")
+                echo ("Secret: ${params.SECRET}")
                 echo ("Author: ${AUTHOR}")
                 echo ("Email: ${EMAIL}")
                 echo ("Start Job: ${env.JOB_NAME}")
