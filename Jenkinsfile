@@ -5,6 +5,10 @@ pipeline {
         EMAIL = "sisco@mail.com"
     }
 
+    triggers {
+        cron(*/5 * * * *)
+    }
+
     parameters {
         string(name: "NAME", defaultValue: "Guest", description: "What is your name")
         text(name: "DESCRIPTION", defaultValue: "Guest", description: "Tell me about yourself")
@@ -22,14 +26,16 @@ pipeline {
 
     stages {
         stage("Prepare") {
-        environment {
-            APP = credentials("sisco_password")
-        }
+            environment {
+                APP = credentials("sisco_password")
+            }
+
             agent {
                 node {
                     label "linux && java11"
                 }
             }
+
             steps {
                 echo ("Hello ${params.NAME}")
                 echo ("Description: ${params.DESCRIPTION}")
@@ -46,6 +52,7 @@ pipeline {
                 sh('echo "App Password: ${APP_PSW}" > "rahasia.txt"')
             }
         }
+
         stage("Build") {
             agent {
                 node {
@@ -63,6 +70,7 @@ pipeline {
                 echo ("Build Done")
             }
         }
+
         stage("Test") {
             agent {
                 node {
@@ -82,6 +90,7 @@ pipeline {
                 echo ("Test Done")
             }
         }
+
         stage("Deploy") {
             agent {
                 node {
