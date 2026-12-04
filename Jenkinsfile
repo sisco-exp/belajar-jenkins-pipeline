@@ -9,7 +9,7 @@ pipeline {
             steps {
                 script {
                     for (int i=0; i<10; i++) {
-                        echo ("Script ${1}")
+                        echo ("Script ${i}")
                     }
                 }
                 echo ("Start Build")
@@ -19,6 +19,13 @@ pipeline {
         }
         stage("Test") {
             steps {
+                script {
+                    def myData = [
+                        "firstName":"frans",
+                        "lastName":"sisco"
+                    ]
+                    writeJson(file:"myDataFile.json", json: myData)
+                }
                 echo ("Start Test")
                 sleep(10)
                 echo ("Test Done")
