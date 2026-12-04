@@ -1,9 +1,15 @@
 pipeline {
+    agent none
     environment {
         AUTHOR = "Sisco"
         EMAIL = "sisco@mail.com"
     }
-    agent none
+
+    options {
+        disableConcurrentBuilds()
+        timeout(time: 10, unit: 'MINUTES')
+    }
+
     stages {
         stage("Prepare") {
         environment {
