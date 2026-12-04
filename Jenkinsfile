@@ -108,6 +108,7 @@ pipeline {
                 }
             }
             steps {
+            echo ("Deploy to ${TARGET_ENV}")
                 echo ("Start Deploy")
                 sleep(10)
                 echo ("Deploy Done")
