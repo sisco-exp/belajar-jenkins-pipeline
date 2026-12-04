@@ -7,7 +7,9 @@ pipeline {
 
     options {
         disableConcurrentBuilds()
-        timeout(time: 10, unit: 'SECONDS')
+        timeout(time: 10, unit: 'MINUTES')
+        // will cause an error, since the pipeline process is more than 10 seconds
+        // timeout(time: 10, unit: 'SECONDS')
     }
 
     stages {
