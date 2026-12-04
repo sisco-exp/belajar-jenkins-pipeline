@@ -36,10 +36,14 @@ pipeline {
 
             stages {
                 stage("Prepare Java") {
-                    echo("Prepare Java")
+                    steps {
+                        echo("Prepare Java")
+                    }
                 }
                 stage("Prepare Maven") {
-                    echo("Prepare Maven")
+                    steps {
+                        echo("Prepare Maven")
+                    }
                 }
             }
         }
